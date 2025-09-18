@@ -1,0 +1,29 @@
+# Node modules and build output
+node_modules
+dist
+
+# Logs
+logs
+*.log
+
+# Local environment files (keep example)
+.env
+.env.*
+!.env.example
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.sublime-workspace
+*.sublime-project
+
+# Test / coverage
+coverage
+.cache
+__tests__
+
+# Docker-related
+docker-compose.override.yml
+Dockerfile*

@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    container_name: echocode-api
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+      - redis
+  mongo:
+    image: mongo:7
+    container_name: echocode-mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+  redis:
+    image: redis:7-alpine
+    container_name: echocode-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+volumes:
+  mongo_data:
